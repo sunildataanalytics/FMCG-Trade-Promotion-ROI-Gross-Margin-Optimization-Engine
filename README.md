@@ -1,30 +1,30 @@
+<div align="center">
+
+
+
 \# FMCG Trade Promotion ROI \& Gross Margin Optimization Engine
 
-
-
-!\[Python](https://img.shields.io/badge/Python-3.14-3776AB?logo=python\&logoColor=white)
-
-!\[MySQL](https://img.shields.io/badge/MySQL-8.0\_Star\_Schema-4479A1?logo=mysql\&logoColor=white)
-
-!\[PowerBI](https://img.shields.io/badge/Power\_BI-DAX\_\&\_What--If\_Simulator-F2C811?logo=powerbi\&logoColor=black)
-
-!\[Tests](https://img.shields.io/badge/Pytest-5%2F5\_Data\_Quality\_Checks-16A34A)
+\### End-to-End Econometric Pricing, Star Schema Warehouse \& What-If P\&L Simulator
 
 
 
-\---
+!\[Python](https://img.shields.io/badge/Python-3.14-3776AB?style=for-the-badge\&logo=python\&logoColor=white)
+
+!\[MySQL](https://img.shields.io/badge/MySQL-8.0\_Star\_Schema-4479A1?style=for-the-badge\&logo=mysql\&logoColor=white)
+
+!\[Power BI](https://img.shields.io/badge/Power\_BI-DAX\_\&\_What--If\_Simulator-F2C811?style=for-the-badge\&logo=powerbi\&logoColor=black)
+
+!\[Excel](https://img.shields.io/badge/Excel-Automated\_DQ\_Audit-217346?style=for-the-badge\&logo=microsoftexcel\&logoColor=white)
+
+!\[Pytest](https://img.shields.io/badge/Pytest-Automated\_Governance-0A9EDC?style=for-the-badge\&logo=pytest\&logoColor=white)
 
 
 
-\## 1. Executive Brief (Client Situation \& Complication)
+\*Isolating baseline cannibalization, post-promo pantry loading, and margin-dilutive discount mechanics across 210K+ weekly retail POS records.\*
 
 
 
-\* \*\*Business Context:\*\* An Indian FMCG food \& beverage manufacturer executes 350+ trade promotions across \*\*Modern Trade\*\*, \*\*General Trade\*\*, and \*\*E-Commerce\*\* channels covering 45 SKUs and 180 retail outlets (\~210K weekly POS records).
-
-\* \*\*The Complication:\*\* Top-line promotional volume rose \~11% year-over-year, yet \*\*net gross margin eroded by 3.4%\*\*. Category managers lacked visibility into how much promotional lift came from true incremental buyers versus \*\*baseline cannibalization\*\* (subsidizing loyal repeat buyers) and \*\*post-promo pantry loading\*\*.
-
-\* \*\*Objective:\*\* Build an end-to-end decision engine—from dirty POS quarantine and MySQL 8.0 Star Schema modeling to SKU-level log-log price elasticity estimation and an interactive Power BI What-If simulator—to eliminate margin-dilutive promotions and reallocate trade spend.
+</div>
 
 
 
@@ -32,35 +32,43 @@
 
 
 
-\## 2. End-to-End Architecture
+\## Executive Snapshot (SCQA Consulting Brief)
 
 
 
-```text
+| Dimension | Consulting Summary |
 
-\[Raw Enterprise POS \& Promo Logs: 210K+ Rows]
+| :--- | :--- |
 
-&#x20;       │  (Duplicate webhook retries, negative returns, corrupted NULL strings, future dates)
+| \*\*Client Situation\*\* | An Indian FMCG food \& beverage manufacturer executes \*\*350+ trade promotions\*\* annually across \*\*Modern Trade\*\*, \*\*General Trade\*\*, and \*\*E-Commerce\*\*, spanning \*\*45 SKUs\*\* and \*\*180 retail outlets\*\* (\~210K weekly POS observations). |
 
-&#x20;       ▼
+| \*\*Core Complication\*\* | Top-line promotional volume grew \*\*\~11% YoY\*\*, yet \*\*net gross margin compressed by 3.4%\*\*. Leadership lacked SKU-level elasticity visibility to distinguish true incremental demand from \*\*baseline buyer subsidization\*\* and \*\*post-promo volume dips\*\*. |
 
-\[Python ETL \& Quarantine Gate (src/02\_etl\_cleaning.py) + Pytest Suite]
+| \*\*Key Question\*\* | \*Which discount mechanics and channel combinations generate true incremental net profit—and how should trade spend be reallocated to stop margin leakage?\* |
 
-&#x20;       │  (Deduplication, anomaly quarantine, multi-tab .xlsx Audit Report)
+| \*\*Strategic Answer\*\* | Built a deterministic pipeline (Python Quarantine ETL → MySQL 8.0 Star Schema → Log-Log OLS Elasticity Engine → Power BI What-If Simulator) revealing that \*\*\[XX.X%] of promotions destroyed net profit (leaking ₹\[XX.XX] Lakhs)\*\*, while shifting Modern Trade spend into \*\*End-Cap Displays + shallow 8%–10% discounts\*\* lifts net margin without eroding unit contribution. |
 
-&#x20;       ▼
 
-\[MySQL 8.0 Star Schema Warehouse (sql/01\_schema\_and\_views.sql)]
 
-&#x20;       │  (fact\_weekly\_pos, dim\_sku, dim\_store, dim\_promotion + indexed KPI views)
+\---
 
-&#x20;       ▼
 
-\[Econometric Elasticity \& ROI Engine (src/03\_elasticity\_tpo\_model.py)]
 
-&#x20;       │  (Log-log OLS price elasticity per SKU + incremental profit scorecard)
+\## End-to-End Production Architecture
 
-&#x20;       ▼
 
-\[2-Page Power BI Executive P\&L Command Center \& Discount Simulator]
+
+```mermaid
+
+flowchart LR
+
+&#x20;   A\["Raw POS \& Promo Feeds<br/>(210K+ Weekly Rows)"] -->|Webhook Retries,<br/>Returns \& Bad Dates| B\["Python Quarantine ETL<br/>(src/02\_etl\_cleaning.py)"]
+
+&#x20;   B -->|Quarantined Rows| C\["Excel DQ Audit Workbook<br/>(docs/Project1\_Data\_Quality\_Audit.xlsx)"]
+
+&#x20;   B -->|Validated Tables + Pytest| D\["MySQL 8.0 Star Schema<br/>(fact\_weekly\_pos + 3 Dims)"]
+
+&#x20;   D -->|Indexed KPI Views| E\["Log-Log OLS Elasticity Engine<br/>(src/03\_elasticity\_tpo\_model.py)"]
+
+&#x20;   E -->|Scorecards \& Coefficients| F\["2-Page Power BI Simulator<br/>(DAX What-If Margin Engine)"]
 
